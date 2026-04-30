@@ -65,14 +65,229 @@ if (heroSection && waFloat) {
     dimObserver.observe(heroSection);
 }
 
-/* ---- Catalog: build WhatsApp URLs from data-wa-msg attributes ---- */
-// Runs before tab filter so hidden cards still get correct hrefs
-document.querySelectorAll('.cat-wa-btn[data-wa-msg]').forEach(btn => {
-    const msg = btn.getAttribute('data-wa-msg');
-    btn.href   = `https://wa.me/5517991666094?text=${encodeURIComponent(msg)}`;
-    btn.target = '_blank';
-    btn.rel    = 'noopener';
+/* =====================================================
+   MINI CART SYSTEM
+   ===================================================== */
+
+/* ---- State ---- */
+let cart = [];
+
+/* ---- DOM refs ---- */
+const cartBtn      = document.getElementById('cartBtn');
+const cartBadge    = document.getElementById('cartBadge');
+const cartBackdrop = document.getElementById('cartBackdrop');
+const cartDrawer   = document.getElementById('cartDrawer');
+const cartBody     = document.getElementById('cartBody');
+const cartFoot     = document.getElementById('cartFoot');
+const cartClose    = document.getElementById('cartClose');
+
+/* ---- Safe HTML helpers (prevent XSS in rendered strings) ---- */
+function esc(s) {
+    return String(s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escAttr(s) {
+    return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+/* ---- Cart actions ---- */
+function addToCart(name, price) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ name, price, quantity: 1 });
+    }
+    persist();
+    renderCart();
+    bounceCartBtn();
+}
+
+function updateQuantity(name, delta) {
+    const item = cart.find(i => i.name === name);
+    if (!item) return;
+    item.quantity = Math.max(0, item.quantity + delta);
+    if (item.quantity === 0) cart = cart.filter(i => i.name !== name);
+    persist();
+    renderCart();
+}
+
+function removeFromCart(name) {
+    cart = cart.filter(i => i.name !== name);
+    persist();
+    renderCart();
+}
+
+function clearCart() {
+    if (!cart.length) return;
+    if (!confirm('Deseja limpar todos os itens do carrinho?')) return;
+    cart = [];
+    persist();
+    renderCart();
+}
+
+/* ---- Render ---- */
+function renderCart() {
+    const totalQty = cart.reduce((s, i) => s + i.quantity, 0);
+
+    /* Badge */
+    cartBadge.textContent = totalQty > 99 ? '99+' : totalQty;
+    cartBadge.hidden = totalQty === 0;
+
+    /* Update catalog "Adicionar" buttons to reflect cart state */
+    document.querySelectorAll('.cat-add-btn').forEach(btn => {
+        const item = cart.find(i => i.name === btn.dataset.name);
+        if (item) {
+            btn.classList.add('in-cart');
+            btn.innerHTML = `<svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-check"/></svg>${item.quantity} no carrinho`;
+        } else {
+            btn.classList.remove('in-cart');
+            btn.innerHTML = `<svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-plus"/></svg>Adicionar`;
+        }
+    });
+
+    /* Empty state */
+    if (cart.length === 0) {
+        cartBody.innerHTML = `
+            <div class="cart-empty">
+                <span class="cart-empty-icon">🛒</span>
+                <h3>Seu carrinho está vazio</h3>
+                <p>Adicione produtos do catálogo para<br>montar seu pedido personalizado.</p>
+                <button class="cart-browse" id="cartBrowseBtn">Ver catálogo</button>
+            </div>`;
+        cartFoot.innerHTML = '';
+
+        document.getElementById('cartBrowseBtn')?.addEventListener('click', () => {
+            closeCart();
+            setTimeout(() => {
+                document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+            }, 340);
+        });
+        return;
+    }
+
+    /* Items list */
+    cartBody.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <div class="cart-item-info">
+                <span class="cart-item-name">${esc(item.name)}</span>
+                <span class="cart-item-price">${esc(item.price)}</span>
+            </div>
+            <div class="cart-item-ctrl">
+                <button class="qty-btn" data-action="dec" data-name="${escAttr(item.name)}" aria-label="Diminuir">−</button>
+                <span class="qty-val">${item.quantity}</span>
+                <button class="qty-btn" data-action="inc" data-name="${escAttr(item.name)}" aria-label="Aumentar">+</button>
+                <button class="remove-btn" data-action="remove" data-name="${escAttr(item.name)}" aria-label="Remover ${esc(item.name)}">
+                    <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#ico-trash"/></svg>
+                </button>
+            </div>
+        </div>`).join('');
+
+    /* Footer */
+    const word = totalQty === 1 ? 'produto' : 'produtos';
+    cartFoot.innerHTML = `
+        <p class="cart-summary"><strong>${totalQty}</strong> ${word} no pedido</p>
+        <button class="cart-clear" id="cartClearBtn">🗑️ Limpar carrinho</button>
+        <a class="cart-checkout" href="${buildWAUrl()}" target="_blank" rel="noopener" id="cartCheckout">
+            <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>
+            Finalizar no WhatsApp
+        </a>`;
+
+    document.getElementById('cartClearBtn').addEventListener('click', clearCart);
+    document.getElementById('cartCheckout').addEventListener('click', () => {
+        closeCart();
+        console.info('[Empório Norte] Cart WhatsApp checkout — items:', totalQty);
+    });
+}
+
+/* ---- WhatsApp message builder ---- */
+function buildWAUrl() {
+    let msg = 'Olá! Gostaria de fazer o seguinte pedido:\n\n';
+    cart.forEach(item => {
+        msg += `• ${item.name} (x${item.quantity}) — ${item.price}\n`;
+    });
+    const total = cart.reduce((s, i) => s + i.quantity, 0);
+    msg += `\nTotal: ${total} ${total === 1 ? 'item' : 'itens'}\n\nObrigado! 😊`;
+    return `https://wa.me/5517991666094?text=${encodeURIComponent(msg)}`;
+}
+
+/* ---- Persistence (localStorage) ---- */
+function persist() {
+    try { localStorage.setItem('emporio-cart', JSON.stringify(cart)); } catch (_) {}
+}
+
+function loadCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('emporio-cart') || '[]');
+        if (Array.isArray(saved)) cart = saved;
+    } catch (_) {}
+}
+
+/* ---- Animations ---- */
+function bounceCartBtn() {
+    cartBtn.classList.remove('bounce');
+    void cartBtn.offsetWidth; // force reflow so animation restarts
+    cartBtn.classList.add('bounce');
+}
+
+/* ---- Open / Close ---- */
+function openCart()  {
+    renderCart();
+    cartDrawer.classList.add('open');
+    cartBackdrop.classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+    cartDrawer.classList.remove('open');
+    cartBackdrop.classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+/* ---- Event delegation (cart body clicks) ---- */
+cartBody.addEventListener('click', e => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const { action, name } = btn.dataset;
+    if (action === 'inc')    updateQuantity(name, 1);
+    if (action === 'dec')    updateQuantity(name, -1);
+    if (action === 'remove') removeFromCart(name);
 });
+
+/* ---- Cart open/close triggers ---- */
+cartBtn.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+cartBackdrop.addEventListener('click', closeCart);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+/* ---- Transform catalog "Pedir" links → "Adicionar" buttons ---- */
+// Reads name/emoji/price from the card DOM; no HTML changes needed
+document.querySelectorAll('.cat-card').forEach(card => {
+    const waBtn   = card.querySelector('.cat-wa-btn');
+    if (!waBtn) return;
+
+    const emoji   = card.querySelector('.cat-card-emoji')?.textContent.trim() ?? '';
+    const base    = card.querySelector('.cat-card-name')?.textContent.trim() ?? '';
+    const name    = emoji ? `${base} ${emoji}` : base;
+    const priceEl = card.querySelector('.cat-card-price');
+    const price   = priceEl?.textContent.trim().replace(/\s+/g, ' ') ?? '';
+
+    const btn = document.createElement('button');
+    btn.className = card.classList.contains('cat-card--prontos')
+        ? 'cat-add-btn cat-add-btn--prontos'
+        : 'cat-add-btn';
+    btn.dataset.name  = name;
+    btn.dataset.price = price;
+    btn.setAttribute('aria-label', `Adicionar ${name} ao carrinho`);
+    btn.innerHTML = `<svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-plus"/></svg>Adicionar`;
+    btn.addEventListener('click', () => addToCart(name, price));
+
+    waBtn.replaceWith(btn);
+});
+
+/* ---- Init: load persisted cart AFTER buttons are built ---- */
+loadCart();
+renderCart();
 
 /* ---- Catalog: category tab filter ---- */
 const catTabs  = document.querySelectorAll('.cat-tab');
