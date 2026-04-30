@@ -429,6 +429,130 @@ ul   { list-style:none; }
 .steps .step:nth-child(7) { transition-delay:.45s; }
 
 /* =====================================================
+   CATALOG SECTION
+   ===================================================== */
+.catalog { background:var(--off); }
+
+/* Hint strip below the subtitle */
+.catalog-hint {
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--green-light); color:var(--green);
+    font-size:14px; font-weight:500;
+    padding:11px 22px; border-radius:100px; margin-top:10px;
+    border:1px solid rgba(26,138,71,.18);
+}
+
+/* ---- Category tabs ---- */
+.cat-tabs {
+    display:flex; gap:8px; flex-wrap:wrap;
+    justify-content:center; margin-bottom:40px;
+}
+.cat-tab {
+    font-family:var(--font); font-size:14px; font-weight:600;
+    padding:10px 22px; border-radius:100px; cursor:pointer;
+    border:2px solid var(--g200); background:var(--white); color:var(--g600);
+    transition:all var(--t) var(--ease);
+}
+.cat-tab:hover                  { border-color:var(--green); color:var(--green); background:var(--green-light); }
+.cat-tab.active                 { background:var(--green); color:var(--white); border-color:var(--green); }
+.cat-tab--prontos               { border-color:#C4B5FD; color:#7C3AED; }
+.cat-tab--prontos:hover         { background:#F5F3FF; border-color:#7C3AED; }
+.cat-tab--prontos.active        { background:#7C3AED; color:var(--white); border-color:#7C3AED; }
+
+/* ---- Catalog grid ---- */
+.catalog-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+    gap:16px;
+}
+
+/* ---- Cat card ---- */
+.cat-card {
+    background:var(--white); border-radius:var(--r); padding:20px 22px;
+    border:1px solid var(--g100); border-left:4px solid var(--g200);
+    display:flex; flex-direction:column; gap:8px;
+    position:relative; overflow:hidden;
+    transition:transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.cat-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+
+/* Category accent colours on left border */
+.cat-card[data-cat="frutas"]   { border-left-color:#F97316; }
+.cat-card[data-cat="verduras"] { border-left-color:var(--green); }
+.cat-card[data-cat="legumes"]  { border-left-color:#D97706; }
+.cat-card[data-cat="prontos"]  { border-left-color:#7C3AED; }
+
+/* Prontos — subtle purple tint on card background */
+.cat-card--prontos { background:linear-gradient(135deg,#faf8ff 0%,var(--white) 100%); }
+
+/* Badge (prontos) */
+.cat-card-badge {
+    position:absolute; top:-1px; right:14px; z-index:2;
+    background:var(--orange); color:var(--white);
+    font-size:11px; font-weight:700; padding:4px 10px;
+    border-radius:0 0 8px 8px; letter-spacing:.02em;
+}
+.cat-card--prontos .cat-card-badge { background:#7C3AED; }
+
+/* Card top: emoji + label */
+.cat-card-top  { display:flex; align-items:center; gap:8px; margin-bottom:2px; }
+.cat-card-emoji { font-size:22px; line-height:1; flex-shrink:0; }
+.cat-card-label {
+    font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--g400);
+}
+.cat-card[data-cat="frutas"]   .cat-card-label { color:#EA580C; }
+.cat-card[data-cat="verduras"] .cat-card-label { color:var(--green-dark); }
+.cat-card[data-cat="legumes"]  .cat-card-label { color:#B45309; }
+.cat-card[data-cat="prontos"]  .cat-card-label { color:#6D28D9; }
+
+/* Name */
+.cat-card-name { font-size:16px; font-weight:700; color:var(--g900); line-height:1.3; }
+
+/* Description */
+.cat-card-desc { font-size:13px; color:var(--g400); line-height:1.58; flex-grow:1; margin-bottom:4px; }
+
+/* Footer: price + button */
+.cat-card-footer {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-top:auto; padding-top:12px;
+    border-top:1px solid var(--g100);
+}
+
+/* Price */
+.cat-card-price {
+    font-size:20px; font-weight:800; color:var(--g900); line-height:1;
+}
+.cat-card-price small { font-size:11px; font-weight:500; color:var(--g400); margin-left:1px; }
+
+/* Pedir button */
+.cat-wa-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--green); color:var(--white);
+    font-family:var(--font); font-size:13px; font-weight:600;
+    padding:9px 16px; border-radius:100px; flex-shrink:0;
+    transition:all var(--t) var(--ease); text-decoration:none;
+    border:none; cursor:pointer;
+}
+.cat-wa-btn:hover { background:var(--green-dark); transform:translateY(-1px); box-shadow:0 4px 12px var(--green-glow); }
+
+/* Prontos variant — purple button */
+.cat-card--prontos .cat-wa-btn                  { background:#7C3AED; }
+.cat-card--prontos .cat-wa-btn:hover            { background:#6D28D9; box-shadow:0 4px 12px rgba(124,58,237,.3); }
+
+/* Hidden state (filter) */
+.cat-card.hidden { display:none; }
+
+/* Stagger first 8 cards */
+.catalog-grid .cat-card:nth-child(2)  { transition-delay:.04s; }
+.catalog-grid .cat-card:nth-child(3)  { transition-delay:.08s; }
+.catalog-grid .cat-card:nth-child(4)  { transition-delay:.12s; }
+.catalog-grid .cat-card:nth-child(5)  { transition-delay:.16s; }
+.catalog-grid .cat-card:nth-child(6)  { transition-delay:.20s; }
+.catalog-grid .cat-card:nth-child(7)  { transition-delay:.24s; }
+.catalog-grid .cat-card:nth-child(8)  { transition-delay:.28s; }
+
+/* =====================================================
    RESPONSIVE — TABLET (≤ 900px)
    ===================================================== */
 @media (max-width:900px) {
@@ -491,4 +615,13 @@ ul   { list-style:none; }
     /* Sections that stack */
     .sec-head { margin-bottom:40px; }
     .final-cta { padding:80px 0; }
+
+    /* Catalog mobile */
+    .catalog-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+    .cat-card      { padding:16px; }
+    .cat-card-name { font-size:14px; }
+    .cat-card-price { font-size:17px; }
+    .cat-tabs      { gap:6px; }
+    .cat-tab       { font-size:12px; padding:8px 14px; }
+    .catalog-hint  { font-size:13px; padding:10px 16px; text-align:center; }
 }

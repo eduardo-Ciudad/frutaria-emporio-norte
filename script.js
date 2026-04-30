@@ -65,6 +65,47 @@ if (heroSection && waFloat) {
     dimObserver.observe(heroSection);
 }
 
+/* ---- Catalog: build WhatsApp URLs from data-wa-msg attributes ---- */
+// Runs before tab filter so hidden cards still get correct hrefs
+document.querySelectorAll('.cat-wa-btn[data-wa-msg]').forEach(btn => {
+    const msg = btn.getAttribute('data-wa-msg');
+    btn.href   = `https://wa.me/5517991666094?text=${encodeURIComponent(msg)}`;
+    btn.target = '_blank';
+    btn.rel    = 'noopener';
+});
+
+/* ---- Catalog: category tab filter ---- */
+const catTabs  = document.querySelectorAll('.cat-tab');
+const catCards = document.querySelectorAll('.cat-card');
+
+catTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        // Update active tab
+        catTabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        const filter = tab.dataset.filter;
+
+        // Show / hide cards — re-trigger reveal for newly shown cards
+        catCards.forEach(card => {
+            const match = filter === 'all' || card.dataset.cat === filter;
+            if (match) {
+                card.classList.remove('hidden');
+                // Re-observe so staggered reveal fires when switching tabs
+                if (!card.classList.contains('in')) {
+                    revealObserver.observe(card);
+                }
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    });
+});
+
 /* ---- Track WhatsApp clicks (console log for now, wire up to GA/Pixel later) ---- */
 document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
     link.addEventListener('click', () => {
