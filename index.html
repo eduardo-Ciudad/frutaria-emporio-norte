@@ -1,828 +1,495 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Frutaria Empório Norte – Frutas, verduras e produtos frescos em São José do Rio Preto. Peça pelo WhatsApp com praticidade e receba qualidade!">
-    <title>Frutaria Empório Norte | Hortifruti em São José do Rio Preto</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hortifruti São Francisco – Frutas e Verduras Frescas em São José do Rio Preto</title>
+  <meta name="description" content="Frutas, verduras e legumes frescos todos os dias. Qualidade direto do produtor. Entrega em São José do Rio Preto - SP. WhatsApp: (17) 99217-9144">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- CART FLOAT BUTTON -->
-    <button class="cart-float" id="cartBtn" aria-label="Abrir carrinho de pedidos">
-        <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="#ico-cart"/></svg>
-        <span class="cart-label">Meu pedido</span>
-        <span class="cart-badge" id="cartBadge" hidden>0</span>
-    </button>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ico-wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </symbol>
+  <symbol id="ico-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+  </symbol>
+  <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+  </symbol>
+  <symbol id="ico-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+  <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </symbol>
+  <symbol id="ico-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"/>
+  </symbol>
+  <symbol id="ico-star" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+  </symbol>
+  <symbol id="ico-insta" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+  </symbol>
+</svg>
 
-    <!-- FLOATING WHATSAPP -->
-    <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chamar no WhatsApp">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        <span class="wa-label">Pedir agora</span>
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a class="nav-logo" href="#">
+      <div class="logo-mark">SF</div>
+      <div class="logo-text">
+        <span class="logo-name">São Francisco</span>
+        <span class="logo-sub">Hortifruti</span>
+      </div>
     </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#categorias">Produtos</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#localizacao">Localização</a></li>
+    </ul>
 
-    <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-inner">
-            <a href="#" class="nav-logo">
-                <span class="logo-leaf">🌿</span>
-                <div>
-                    <span class="logo-name">Frutaria Empório Norte</span>
-                    <span class="logo-sub">Hortifruti Selecionado</span>
-                </div>
-            </a>
-            <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-nav">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-                Pedir pelo WhatsApp
-            </a>
+    <div class="nav-actions">
+      <a href="https://wa.me/5517992179144?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-nav-wa">
+        <svg width="16" height="16"><use href="#ico-wa"/></svg>
+        Pedir agora
+      </a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile" aria-hidden="true">
+    <ul role="list">
+      <li><a href="#sobre" class="nav-mobile-link">Sobre</a></li>
+      <li><a href="#categorias" class="nav-mobile-link">Produtos</a></li>
+      <li><a href="#avaliacoes" class="nav-mobile-link">Avaliações</a></li>
+      <li><a href="#localizacao" class="nav-mobile-link">Localização</a></li>
+    </ul>
+
+    <a href="https://wa.me/5517992179144?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-mobile-wa">
+      <svg width="18" height="18"><use href="#ico-wa"/></svg>
+      Pedir no WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="13" height="13"><use href="#ico-star"/></svg>
+        4.9 no Google · 117 avaliações
+      </div>
+      <h1 class="hero-title">
+        Frutas frescas<br>
+        <em>todos os dias</em><br>
+        para sua família.
+      </h1>
+      <p class="hero-sub">Qualidade direto do produtor, atendimento acolhedor e produtos selecionados com carinho.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5517992179144?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          <svg width="20" height="20"><use href="#ico-wa"/></svg>
+          Pedir no WhatsApp
+        </a>
+        <a href="#categorias" class="btn btn-ghost btn-lg">
+          Ver produtos
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-pill">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Entrega rápida
         </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero" id="hero">
-        <div class="hero-bg">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80" alt="Frutas e verduras frescas" class="hero-img">
-            <div class="hero-overlay"></div>
+        <div class="trust-pill">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Qualidade garantida
         </div>
-        <div class="container hero-content">
-            <span class="hero-badge anim-fade">📍 São José do Rio Preto – SP</span>
-            <h1 class="hero-title anim-up">
-                Seu hortifruti mais prático,<br>
-                <em>direto no WhatsApp</em>
-            </h1>
-            <p class="hero-sub anim-up delay-1">
-                Frutas, verduras e produtos frescos prontos para facilitar seu dia.<br>
-                Qualidade selecionada com a praticidade que você merece.
-            </p>
-            <div class="hero-ctas anim-up delay-2">
-                <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-pulse">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21" aria-hidden="true">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Pedir pelo WhatsApp
-                </a>
-                <a href="#catalogo" class="btn btn-ghost btn-lg">Ver catálogo</a>
-            </div>
-            <div class="hero-trust anim-fade delay-3">
-                <div class="trust-pill">✅ Qualidade garantida</div>
-                <div class="trust-pill">📱 7k+ seguidores</div>
-                <div class="trust-pill">⚡ Atendimento rápido</div>
-            </div>
+        <div class="trust-pill">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Atendimento humano
         </div>
-        <div class="scroll-hint" aria-hidden="true"><span></span></div>
-    </section>
-
-    <!-- BENEFITS -->
-    <section class="benefits sec-pad" id="beneficios">
-        <div class="container">
-            <div class="sec-head">
-                <span class="sec-tag">Por que escolher a gente?</span>
-                <h2 class="sec-title">Tudo que você precisa,<br>com a praticidade que merece</h2>
-            </div>
-            <div class="benefits-grid">
-                <article class="benefit-card reveal">
-                    <span class="benefit-icon" aria-hidden="true">🥦</span>
-                    <h3>Frescos todos os dias</h3>
-                    <p>Produtos selecionados diariamente para garantir o máximo de frescor e qualidade na sua mesa.</p>
-                </article>
-                <article class="benefit-card reveal">
-                    <span class="benefit-icon" aria-hidden="true">⚡</span>
-                    <h3>Já preparados pra você</h3>
-                    <p>Frutas e legumes higienizados, cortados e prontos. Economize tempo sem abrir mão da saúde.</p>
-                </article>
-                <article class="benefit-card reveal">
-                    <span class="benefit-icon" aria-hidden="true">💬</span>
-                    <h3>Atendimento via WhatsApp</h3>
-                    <p>Peça com facilidade direto pelo WhatsApp. Rápido, prático e sem complicação nenhuma.</p>
-                </article>
-                <article class="benefit-card reveal">
-                    <span class="benefit-icon" aria-hidden="true">💚</span>
-                    <h3>Confiança e procedência</h3>
-                    <p>Mais de 7 mil pessoas acompanham nossa qualidade. Saúde com segurança para sua família.</p>
-                </article>
-            </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=900&q=85"
+          alt="Frutas frescas coloridas selecionadas"
+          class="hero-img"
+          loading="eager"
+        >
+        <div class="hero-img-deco"></div>
+      </div>
+      <div class="hero-float-card">
+        <div class="float-icon">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
         </div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="products sec-pad" id="produtos">
-        <div class="container">
-            <div class="sec-head">
-                <span class="sec-tag">Nosso mix de produtos</span>
-                <h2 class="sec-title">Do campo até você,<br>com muito mais sabor</h2>
-            </div>
-            <div class="products-grid">
-
-                <article class="product-card reveal">
-                    <div class="product-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=600&h=400&q=80" alt="Frutas frescas selecionadas" loading="lazy">
-                        <div class="product-hover">
-                            <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-white-sm">Pedir agora</a>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <span class="product-cat">🍎 Frutas</span>
-                        <h3>Frutas Frescas</h3>
-                        <p>Variedade de frutas da estação, selecionadas no ponto certo de maturação.</p>
-                    </div>
-                </article>
-
-                <article class="product-card reveal">
-                    <div class="product-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&h=400&q=80" alt="Verduras frescas e selecionadas" loading="lazy">
-                        <div class="product-hover">
-                            <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-white-sm">Pedir agora</a>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <span class="product-cat">🥬 Verduras</span>
-                        <h3>Verduras Selecionadas</h3>
-                        <p>Folhosas frescas e crocantes para saladas, refogados e muito mais.</p>
-                    </div>
-                </article>
-
-                <article class="product-card reveal">
-                    <div class="product-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&h=400&q=80" alt="Legumes coloridos e frescos" loading="lazy">
-                        <div class="product-hover">
-                            <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-white-sm">Pedir agora</a>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <span class="product-cat">🥕 Legumes</span>
-                        <h3>Legumes da Horta</h3>
-                        <p>Cenoura, chuchu, abobrinha, pepino e muito mais. Tudo fresquinho.</p>
-                    </div>
-                </article>
-
-                <article class="product-card product-card--star reveal">
-                    <div class="product-badge">⭐ Diferencial</div>
-                    <div class="product-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&h=400&q=80" alt="Produtos prontos e picados" loading="lazy">
-                        <div class="product-hover">
-                            <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-white-sm">Pedir agora</a>
-                        </div>
-                    </div>
-                    <div class="product-body">
-                        <span class="product-cat">🥗 Prontos</span>
-                        <h3>Produtos Já Preparados</h3>
-                        <p>Frutas cortadas, legumes higienizados e prontos para usar. Praticidade máxima no seu dia a dia!</p>
-                    </div>
-                </article>
-
-            </div>
+        <div class="float-text">
+          <strong>Entrega rápida</strong>
+          <span>São José do Rio Preto</span>
         </div>
-    </section>
+      </div>
+      <div class="hero-float-rating">
+        <svg width="13" height="13"><use href="#ico-star"/></svg>
+        <span>4.9</span>
+        <small>Google</small>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
+</section>
 
-    <!-- HOW IT WORKS -->
-    <section class="how sec-pad" id="como-funciona">
-        <div class="container">
-            <div class="sec-head sec-head--light">
-                <span class="sec-tag sec-tag--light">Simples assim</span>
-                <h2 class="sec-title sec-title--white">Como fazer seu pedido?</h2>
-                <p class="sec-desc">Em menos de 2 minutos você já pode ter seus produtos frescos.</p>
-            </div>
-            <div class="steps">
-                <div class="step reveal">
-                    <div class="step-num">01</div>
-                    <div class="step-icon" aria-hidden="true">📱</div>
-                    <h3>Clique no botão</h3>
-                    <p>Toque em qualquer botão "Pedir pelo WhatsApp" na página.</p>
-                </div>
-                <div class="step-line" aria-hidden="true"></div>
-                <div class="step reveal">
-                    <div class="step-num">02</div>
-                    <div class="step-icon" aria-hidden="true">💬</div>
-                    <h3>Fale conosco</h3>
-                    <p>Você será direcionado direto para o nosso WhatsApp. Sem cadastro.</p>
-                </div>
-                <div class="step-line" aria-hidden="true"></div>
-                <div class="step reveal">
-                    <div class="step-num">03</div>
-                    <div class="step-icon" aria-hidden="true">🛒</div>
-                    <h3>Faça seu pedido</h3>
-                    <p>Escolha os produtos desejados e informe sua lista. Simples!</p>
-                </div>
-                <div class="step-line" aria-hidden="true"></div>
-                <div class="step reveal">
-                    <div class="step-num">04</div>
-                    <div class="step-icon" aria-hidden="true">🎉</div>
-                    <h3>Receba fresquinho</h3>
-                    <p>Retire na loja ou combine a entrega. Saúde e praticidade pra família!</p>
-                </div>
-            </div>
-            <div class="how-cta">
-                <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-white btn-lg btn-pulse">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21" aria-hidden="true">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Começar meu pedido agora
-                </a>
-            </div>
+<!-- BENEFÍCIOS -->
+<section id="beneficios" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Nossos diferenciais</span>
+      <h2 class="section-title">Por que escolher o<br><em>São Francisco</em>?</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
         </div>
-    </section>
-
-    <!-- CATALOG ============================================================= -->
-    <!-- Reusable WhatsApp icon symbol — referenced via <use> inside each card -->
-    <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-        <symbol id="ico-wa" viewBox="0 0 24 24">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </symbol>
-        <symbol id="ico-cart" viewBox="0 0 24 24">
-            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.1 17 7.5 17H19v-2H7.03c-.13 0-.25-.07-.3-.19l.03-.06.9-1.63H15.5c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-        </symbol>
-        <symbol id="ico-trash" viewBox="0 0 24 24">
-            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-        </symbol>
-        <symbol id="ico-x" viewBox="0 0 24 24">
-            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-        </symbol>
-        <symbol id="ico-plus" viewBox="0 0 24 24">
-            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-        </symbol>
-        <symbol id="ico-check" viewBox="0 0 24 24">
-            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-        </symbol>
-    </svg>
-
-    <section class="catalog sec-pad" id="catalogo">
-        <div class="container">
-
-            <div class="sec-head reveal">
-                <span class="sec-tag">Catálogo de Produtos</span>
-                <h2 class="sec-title">Escolha, clique e peça<br>direto no WhatsApp</h2>
-                <p class="catalog-hint">
-                    <span aria-hidden="true">💬</span>
-                    Toque em qualquer produto para abrir o WhatsApp com o pedido já preenchido
-                </p>
-            </div>
-
-            <!-- Category tabs -->
-            <div class="cat-tabs reveal" role="tablist">
-                <button class="cat-tab active" data-filter="all" role="tab" aria-selected="true">Todos</button>
-                <button class="cat-tab" data-filter="frutas" role="tab" aria-selected="false">🍎 Frutas</button>
-                <button class="cat-tab" data-filter="verduras" role="tab" aria-selected="false">🥬 Verduras</button>
-                <button class="cat-tab" data-filter="legumes" role="tab" aria-selected="false">🥕 Legumes</button>
-                <button class="cat-tab cat-tab--prontos" data-filter="prontos" role="tab" aria-selected="false">🥗 Prontos ⭐</button>
-            </div>
-
-            <!-- Product grid -->
-            <div class="catalog-grid" id="catalogGrid">
-
-                <!-- ===== FRUTAS ===== -->
-                <article class="cat-card reveal" data-cat="frutas">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍌</span>
-                        <span class="cat-card-label">Frutas</span>
-                    </div>
-                    <h3 class="cat-card-name">Banana Prata</h3>
-                    <p class="cat-card-desc">Doce e nutritiva, perfeita para lanches e vitaminas.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 4,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Banana Prata 🍌" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="frutas">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍎</span>
-                        <span class="cat-card-label">Frutas</span>
-                    </div>
-                    <h3 class="cat-card-name">Maçã Fuji</h3>
-                    <p class="cat-card-desc">Crocante e suculenta, rica em fibras e vitaminas.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 8,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Maçã Fuji 🍎" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="frutas">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍊</span>
-                        <span class="cat-card-label">Frutas</span>
-                    </div>
-                    <h3 class="cat-card-name">Laranja Pera</h3>
-                    <p class="cat-card-desc">Ideal para suco natural, bem adocicada e suculenta.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 3,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Laranja Pera 🍊" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="frutas">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍈</span>
-                        <span class="cat-card-label">Frutas</span>
-                    </div>
-                    <h3 class="cat-card-name">Mamão Formosa</h3>
-                    <p class="cat-card-desc">Fresco e saboroso, rico em vitamina C e betacaroteno.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 5,99<small>/un</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Mamão Formosa 🍈" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="frutas">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍇</span>
-                        <span class="cat-card-label">Frutas</span>
-                    </div>
-                    <h3 class="cat-card-name">Uva Itália</h3>
-                    <p class="cat-card-desc">Uvas grandes e doces, sem sementes, muito refrescantes.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 14,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Uva Itália 🍇" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="frutas">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍍</span>
-                        <span class="cat-card-label">Frutas</span>
-                    </div>
-                    <h3 class="cat-card-name">Abacaxi Pérola</h3>
-                    <p class="cat-card-desc">Doce e refrescante, ótimo para sucos e sobremesas.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 6,99<small>/un</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Abacaxi Pérola 🍍" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <!-- ===== VERDURAS ===== -->
-                <article class="cat-card reveal" data-cat="verduras">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🥬</span>
-                        <span class="cat-card-label">Verduras</span>
-                    </div>
-                    <h3 class="cat-card-name">Alface Crespa</h3>
-                    <p class="cat-card-desc">Fresquinha e crocante, ideal para saladas e lanches.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 2,49<small>/un</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Alface Crespa 🥬" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="verduras">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🌿</span>
-                        <span class="cat-card-label">Verduras</span>
-                    </div>
-                    <h3 class="cat-card-name">Rúcula</h3>
-                    <p class="cat-card-desc">Sabor marcante e levemente picante, perfeita em saladas.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 2,99<small>/maço</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Rúcula 🌿" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="verduras">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🥦</span>
-                        <span class="cat-card-label">Verduras</span>
-                    </div>
-                    <h3 class="cat-card-name">Couve Manteiga</h3>
-                    <p class="cat-card-desc">Ideal para refogar, espremer no caldo ou vitaminas verdes.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 2,49<small>/maço</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Couve Manteiga 🥦" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="verduras">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🌱</span>
-                        <span class="cat-card-label">Verduras</span>
-                    </div>
-                    <h3 class="cat-card-name">Espinafre</h3>
-                    <p class="cat-card-desc">Rico em ferro e cálcio, excelente em refogados e sopas.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 3,49<small>/maço</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Espinafre 🌱" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="verduras">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🌿</span>
-                        <span class="cat-card-label">Verduras</span>
-                    </div>
-                    <h3 class="cat-card-name">Agrião</h3>
-                    <p class="cat-card-desc">Levemente picante, ótimo em saladas e sucos verdes.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 2,99<small>/maço</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Agrião 🌿" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="verduras">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🌿</span>
-                        <span class="cat-card-label">Verduras</span>
-                    </div>
-                    <h3 class="cat-card-name">Cheiro-verde</h3>
-                    <p class="cat-card-desc">Salsinha e cebolinha fresquinhos, indispensável na cozinha.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 1,99<small>/maço</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Cheiro-verde (salsinha e cebolinha) 🌿" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <!-- ===== LEGUMES ===== -->
-                <article class="cat-card reveal" data-cat="legumes">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🥕</span>
-                        <span class="cat-card-label">Legumes</span>
-                    </div>
-                    <h3 class="cat-card-name">Cenoura</h3>
-                    <p class="cat-card-desc">Crocante e adocicada, rica em betacaroteno e vitamina A.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 4,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Cenoura 🥕" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="legumes">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🫑</span>
-                        <span class="cat-card-label">Legumes</span>
-                    </div>
-                    <h3 class="cat-card-name">Chuchu</h3>
-                    <p class="cat-card-desc">Versátil e leve, ótimo em refogados, sopas e saladas.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 2,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Chuchu 🫑" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="legumes">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🥒</span>
-                        <span class="cat-card-label">Legumes</span>
-                    </div>
-                    <h3 class="cat-card-name">Abobrinha</h3>
-                    <p class="cat-card-desc">Tenra e saborosa, deliciosa na chapa, vapor ou refogada.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 5,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Abobrinha 🥒" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="legumes">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍅</span>
-                        <span class="cat-card-label">Legumes</span>
-                    </div>
-                    <h3 class="cat-card-name">Tomate Italiano</h3>
-                    <p class="cat-card-desc">Firme e saboroso, perfeito para molhos, saladas e massas.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 6,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Tomate Italiano 🍅" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="legumes">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🫑</span>
-                        <span class="cat-card-label">Legumes</span>
-                    </div>
-                    <h3 class="cat-card-name">Pimentão Colorido</h3>
-                    <p class="cat-card-desc">Mix vermelho, amarelo e verde. Sabor e cor para os pratos.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 9,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Pimentão Colorido 🫑" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card reveal" data-cat="legumes">
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🧅</span>
-                        <span class="cat-card-label">Legumes</span>
-                    </div>
-                    <h3 class="cat-card-name">Cebola</h3>
-                    <p class="cat-card-desc">Fundamental na cozinha, sempre fresca e bem selecionada.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 3,99<small>/kg</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Cebola 🧅" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <!-- ===== PRONTOS (highlighted) ===== -->
-                <article class="cat-card cat-card--prontos reveal" data-cat="prontos">
-                    <span class="cat-card-badge">✨ Pronto</span>
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🥗</span>
-                        <span class="cat-card-label">Prontos</span>
-                    </div>
-                    <h3 class="cat-card-name">Mix de Salada</h3>
-                    <p class="cat-card-desc">Alface, rúcula e tomate cereja — já higienizados e prontos.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 8,99<small>/250g</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Mix de Salada pronto 🥗" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card cat-card--prontos reveal" data-cat="prontos">
-                    <span class="cat-card-badge">✨ Pronto</span>
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍱</span>
-                        <span class="cat-card-label">Prontos</span>
-                    </div>
-                    <h3 class="cat-card-name">Frutas Cortadas</h3>
-                    <p class="cat-card-desc">Mix de frutas frescas já picadas. Leve e pratique a qualquer hora.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 13,99<small>/500g</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Mix de Frutas Cortadas 🍱" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card cat-card--prontos reveal" data-cat="prontos">
-                    <span class="cat-card-badge">✨ Pronto</span>
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">♨️</span>
-                        <span class="cat-card-label">Prontos</span>
-                    </div>
-                    <h3 class="cat-card-name">Legumes no Vapor</h3>
-                    <p class="cat-card-desc">Cenoura, brócolis e vagem cozidos no vapor. Só aquecer e servir.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 11,99<small>/500g</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Legumes no Vapor ♨️" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card cat-card--prontos reveal" data-cat="prontos">
-                    <span class="cat-card-badge">✨ Pronto</span>
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🥤</span>
-                        <span class="cat-card-label">Prontos</span>
-                    </div>
-                    <h3 class="cat-card-name">Suco Detox Verde</h3>
-                    <p class="cat-card-desc">Couve, maçã verde, limão e gengibre. Natural e energizante.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 9,99<small>/un</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Suco Detox Verde 🥤" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card cat-card--prontos reveal" data-cat="prontos">
-                    <span class="cat-card-badge">✨ Pronto</span>
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍓</span>
-                        <span class="cat-card-label">Prontos</span>
-                    </div>
-                    <h3 class="cat-card-name">Salada de Frutas</h3>
-                    <p class="cat-card-desc">Frutas frescas variadas com hortelã. Sobremesa saudável pronta.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 14,99<small>/500g</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Salada de Frutas 🍓" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-                <article class="cat-card cat-card--prontos reveal" data-cat="prontos">
-                    <span class="cat-card-badge">✨ Pronto</span>
-                    <div class="cat-card-top">
-                        <span class="cat-card-emoji" aria-hidden="true">🍎</span>
-                        <span class="cat-card-label">Prontos</span>
-                    </div>
-                    <h3 class="cat-card-name">Maçã Higienizada</h3>
-                    <p class="cat-card-desc">Maçãs selecionadas, lavadas e picadas. Lanche saudável na hora.</p>
-                    <div class="cat-card-footer">
-                        <span class="cat-card-price">R$ 7,99<small>/300g</small></span>
-                        <a class="cat-wa-btn" data-wa-msg="Olá, quero pedir Maçã Higienizada e Picada 🍎" href="#" target="_blank" rel="noopener">
-                            <svg width="13" height="13" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>Pedir
-                        </a>
-                    </div>
-                </article>
-
-            </div><!-- /catalog-grid -->
-
+        <h3>Frescos todo dia</h3>
+        <p>Produtos colhidos e entregues diariamente, do campo direto para a sua mesa.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
-    </section>
-    <!-- /CATALOG ============================================================ -->
-
-    <!-- LOCATION -->
-    <section class="location sec-pad" id="localizacao">
-        <div class="container">
-            <div class="location-grid">
-                <div class="location-info reveal">
-                    <span class="sec-tag">Onde estamos</span>
-                    <h2 class="sec-title">Venha nos visitar</h2>
-                    <p class="location-lead">Estamos em São José do Rio Preto, prontos para atendê-lo presencialmente ou via delivery.</p>
-                    <ul class="location-list">
-                        <li>
-                            <span class="loc-icon" aria-hidden="true">📍</span>
-                            <div>
-                                <strong>Endereço</strong>
-                                <span>Av. Alfredo Antônio de Oliveira, 3671<br>São José do Rio Preto – SP</span>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="loc-icon" aria-hidden="true">🕐</span>
-                            <div>
-                                <strong>Horário de funcionamento</strong>
-                                <span>Segunda a Sábado: 7h às 20h<br>Domingo: 7h às 14h</span>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="loc-icon" aria-hidden="true">📱</span>
-                            <div>
-                                <strong>WhatsApp</strong>
-                                <span>(17) 99166-6094</span>
-                            </div>
-                        </li>
-                    </ul>
-                    <div class="location-btns">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Alfredo+Antonio+de+Oliveira+3671+Sao+Jose+do+Rio+Preto+SP" target="_blank" rel="noopener" class="btn btn-outline btn-md">
-                            🗺️ Abrir no Google Maps
-                        </a>
-                        <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-primary btn-md">
-                            Pedir pelo WhatsApp
-                        </a>
-                    </div>
-                </div>
-                <div class="location-map reveal">
-                    <div class="map-wrap">
-                        <iframe
-                            src="https://maps.google.com/maps?q=Avenida+Alfredo+Antonio+de+Oliveira+3671+Sao+Jose+do+Rio+Preto+SP&output=embed&hl=pt-BR&z=15"
-                            width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Localização Frutaria Empório Norte">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
+        <h3>Direto do produtor</h3>
+        <p>Trabalhamos com agricultores locais para garantir frescor, qualidade e procedência.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
         </div>
-    </section>
-
-    <!-- SOCIAL PROOF -->
-    <section class="social-proof sec-pad">
-        <div class="container">
-            <div class="sp-card reveal">
-                <div class="sp-text">
-                    <h2>Faça parte da nossa comunidade</h2>
-                    <p>Mais de <strong>7.000 pessoas</strong> já acompanham a qualidade Empório Norte no Instagram. Dicas de saúde, receitas e novidades diárias.</p>
-                </div>
-                <a href="https://www.instagram.com/frutariaemporionorte" target="_blank" rel="noopener" class="btn btn-instagram btn-lg">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21" aria-hidden="true">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                    </svg>
-                    Seguir no Instagram
-                </a>
-            </div>
+        <h3>Entrega rápida</h3>
+        <p>Receba seus produtos frescos no conforto da sua casa, com agilidade e cuidado.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
-    </section>
+        <h3>Atendimento acolhedor</h3>
+        <p>Uma equipe atenciosa e apaixonada por servir bem, como é no comércio de bairro.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-        <div class="fcta-deco fcta-deco-1" aria-hidden="true"></div>
-        <div class="fcta-deco fcta-deco-2" aria-hidden="true"></div>
-        <div class="container fcta-inner">
-            <span class="fcta-badge">🥬 Qualidade &amp; Praticidade</span>
-            <h2 class="fcta-title reveal">Peça agora de forma<br>rápida e prática</h2>
-            <p class="fcta-sub reveal">Mais praticidade para seu dia, mais saúde para sua família.<br>Um novo jeito de comprar hortifruti.</p>
-            <a href="https://wa.me/5517991666094" target="_blank" rel="noopener" class="btn btn-white btn-xl btn-pulse reveal">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" aria-hidden="true">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-                Chamar no WhatsApp agora
-            </a>
-            <p class="fcta-note">Atendimento rápido · Sem complicação · Qualidade garantida</p>
+<!-- SOBRE -->
+<section id="sobre" class="section section-cream">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-visual reveal">
+        <div class="sobre-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=700&q=80"
+            alt="Variedade de frutas e verduras frescas"
+            loading="lazy"
+          >
         </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <span aria-hidden="true">🌿</span>
-                        <div>
-                            <span class="fl-name">Frutaria Empório Norte</span>
-                            <span class="fl-tag">Hortifruti Selecionado</span>
-                        </div>
-                    </div>
-                    <p>Um novo jeito de comprar hortifruti. Mais praticidade para seu dia, mais saúde para sua família.</p>
-                    <a href="https://www.instagram.com" target="_blank" rel="noopener" class="footer-ig">
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                        </svg>
-                        @frutariaemporionorte
-                    </a>
-                </div>
-                <div class="footer-nav">
-                    <h4>Navegação</h4>
-                    <ul>
-                        <li><a href="#beneficios">Por que nos escolher</a></li>
-                        <li><a href="#produtos">Nossos produtos</a></li>
-                        <li><a href="#catalogo">Catálogo de produtos</a></li>
-                        <li><a href="#como-funciona">Como funciona</a></li>
-                        <li><a href="#localizacao">Localização</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contato</h4>
-                    <div class="fc-item">
-                        <span aria-hidden="true">📱</span>
-                        <a href="https://wa.me/5517991666094">(17) 99166-6094</a>
-                    </div>
-                    <div class="fc-item">
-                        <span aria-hidden="true">📍</span>
-                        <span>Av. Alfredo Antônio de Oliveira, 3671<br>São José do Rio Preto – SP</span>
-                    </div>
-                    <div class="fc-item">
-                        <span aria-hidden="true">🕐</span>
-                        <span>Seg–Sáb: 7h–20h / Dom: 7h–14h</span>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bar">
-                <span>© 2024 Frutaria Empório Norte. Todos os direitos reservados.</span>
-                <span>Feito com 💚 em São José do Rio Preto – SP</span>
-            </div>
+        <div class="sobre-float-badge">
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <strong>4.9</strong>
+          <span>117 avaliações</span>
         </div>
-    </footer>
+      </div>
+      <div class="sobre-content reveal">
+        <span class="section-tag">Nossa história</span>
+        <h2 class="section-title">Um hortifruti com<br><em>alma de família.</em></h2>
+        <p>O Hortifruti São Francisco nasceu do amor pelas coisas boas e simples: frutas frescas, verduras viçosas e o prazer de servir bem. Localizado no Jardim Congonhas, em São José do Rio Preto, somos mais do que um hortifruti — somos um espaço acolhedor onde cada cliente é tratado como parte da nossa família.</p>
+        <p>Nossa missão é trazer o melhor da horta e dos pomares diretamente para a sua mesa, com qualidade, variedade e um atendimento que faz a diferença.</p>
+        <div class="sobre-stats">
+          <div class="stat-item">
+            <span class="stat-number" data-target="117">0</span>
+            <span class="stat-label">Avaliações</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="4.9" data-decimal="true">0</span>
+            <span class="stat-label">Nota Google</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-label">Produtos frescos</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5517992179144?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais." target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="18" height="18"><use href="#ico-wa"/></svg>
+          Fale conosco
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- CART BACKDROP -->
-    <div class="cart-backdrop" id="cartBackdrop"></div>
+<!-- CATEGORIAS -->
+<section id="categorias" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Nossa seleção</span>
+      <h2 class="section-title">Tudo fresco,<br><em>tudo selecionado.</em></h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card reveal">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=700&h=500&q=80" alt="Frutas frescas" loading="lazy">
+        </div>
+        <div class="cat-overlay">
+          <h3>Frutas</h3>
+          <p>Frescas, selecionadas e saborosas</p>
+          <a href="#catalogo" class="cat-link">Explorar</a>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&h=500&q=80" alt="Verduras selecionadas" loading="lazy">
+        </div>
+        <div class="cat-overlay">
+          <h3>Verduras</h3>
+          <p>Frescas da horta, cheias de vida</p>
+          <a href="#catalogo" class="cat-link">Explorar</a>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=700&h=500&q=80" alt="Legumes da horta" loading="lazy">
+        </div>
+        <div class="cat-overlay">
+          <h3>Legumes</h3>
+          <p>Da horta direto para o seu prato</p>
+          <a href="#catalogo" class="cat-link">Explorar</a>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&h=500&q=80" alt="Produtos especiais" loading="lazy">
+        </div>
+        <div class="cat-overlay">
+          <h3>Especiais</h3>
+          <p>Produtos premium selecionados a dedo</p>
+          <a href="#catalogo" class="cat-link">Explorar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- CART DRAWER ======================================================== -->
-    <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de pedidos">
 
-        <header class="cart-head">
-            <div class="cart-head-title">
-                <svg width="22" height="22" fill="currentColor" aria-hidden="true"><use href="#ico-cart"/></svg>
-                <span>Meu Pedido</span>
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">O que dizem</span>
+      <h2 class="section-title">Clientes que <em>amam</em><br>o São Francisco</h2>
+    </div>
+    <div class="reviews-score reveal">
+      <div class="score-number">4.9</div>
+      <div class="score-stars">
+        <svg width="20" height="20"><use href="#ico-star"/></svg>
+        <svg width="20" height="20"><use href="#ico-star"/></svg>
+        <svg width="20" height="20"><use href="#ico-star"/></svg>
+        <svg width="20" height="20"><use href="#ico-star"/></svg>
+        <svg width="20" height="20"><use href="#ico-star"/></svg>
+      </div>
+      <span class="score-label">117 avaliações no Google</span>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+        </div>
+        <blockquote>"É muito aconchegante, muita variedade e produtos de qualidade. Sempre encontro tudo o que preciso aqui."</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div><strong>Ana Paula</strong><span>Cliente fiel</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+        </div>
+        <blockquote>"Frutas frescas e ótimo atendimento. Os funcionários são sempre simpáticos e atenciosos. Recomendo muito!"</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div><strong>Ricardo Souza</strong><span>Cliente satisfeito</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+          <svg width="15" height="15"><use href="#ico-star"/></svg>
+        </div>
+        <blockquote>"Verduras saudáveis e ótimo preço. Compro há anos e a qualidade nunca decepcionou. Um lugar especial."</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div><strong>Márcia Oliveira</strong><span>Cliente desde o início</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final" class="section section-dark">
+  <div class="container">
+    <div class="cta-content reveal">
+      <span class="section-tag section-tag--light">Peça agora</span>
+      <h2 class="cta-title">Receba produtos frescos<br><em>sem sair de casa.</em></h2>
+      <p class="cta-sub">Faça seu pedido diretamente pelo WhatsApp. Entregamos com rapidez e cuidado em São José do Rio Preto.</p>
+      <a href="https://wa.me/5517992179144?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn btn-wa btn-xl">
+        <svg width="22" height="22"><use href="#ico-wa"/></svg>
+        Fazer pedido
+      </a>
+      <div class="cta-hours">
+        <span>Seg–Sáb: 07h às 20h</span>
+        <span class="cta-dot"></span>
+        <span>Dom: 07h às 14h</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao" class="section section-cream">
+  <div class="container">
+    <div class="loc-grid">
+      <div class="loc-info reveal">
+        <span class="section-tag">Onde estamos</span>
+        <h2 class="section-title">Venha nos <em>visitar.</em></h2>
+        <ul class="loc-list">
+          <li>
+            <div class="loc-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
-            <button class="cart-x" id="cartClose" aria-label="Fechar carrinho">
-                <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#ico-x"/></svg>
-            </button>
-        </header>
+            <div>
+              <strong>Endereço</strong>
+              <span>R. Amaro Duarte da Silva, 3034<br>Jardim Congonhas · São José do Rio Preto - SP</span>
+            </div>
+          </li>
+          <li>
+            <div class="loc-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.25h3a2 2 0 0 1 2 1.72c.12.53.3 1.15.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c1.66.4 2.28.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <strong>Telefone / WhatsApp</strong>
+              <span>(17) 99217-9144</span>
+            </div>
+          </li>
+          <li>
+            <div class="loc-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Horário de funcionamento</strong>
+              <span>Segunda a Sábado: 07h às 20h<br>Domingo: 07h às 14h</span>
+            </div>
+          </li>
+          <li>
+            <div class="loc-icon">
+              <svg width="17" height="17"><use href="#ico-insta"/></svg>
+            </div>
+            <div>
+              <strong>Instagram</strong>
+              <span>@hortifruti_sao_francisco</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="loc-map reveal">
+        <iframe
+          src="https://maps.google.com/maps?q=R.+Amaro+Duarte+da+Silva,+3034,+Jardim+Congonhas,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto,+SP&output=embed"
+          width="100%" height="380" style="border:0;"
+          allowfullscreen="" loading="lazy"
+          title="Localização Hortifruti São Francisco"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <!-- Items list — populated by JS -->
-        <div class="cart-body" id="cartBody"></div>
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark logo-mark--sm">SF</div>
+          <div>
+            <span class="logo-name">São Francisco</span>
+            <span class="logo-sub">Hortifruti</span>
+          </div>
+        </div>
+        <p>Frutas frescas, verduras viçosas e um atendimento que faz você voltar. Localizado no Jardim Congonhas, São José do Rio Preto - SP.</p>
+        <a href="https://www.instagram.com/hortifruti_sao_francisco/" target="_blank" rel="noopener" class="footer-insta">
+          <svg width="16" height="16"><use href="#ico-insta"/></svg>
+          @hortifruti_sao_francisco
+        </a>
+      </div>
+      <div class="footer-nav">
+        <h4>Links rápidos</h4>
+        <ul>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#categorias">Produtos</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contato</h4>
+        <ul>
+          <li>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.25h3a2 2 0 0 1 2 1.72c.12.53.3 1.15.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c1.66.4 2.28.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (17) 99217-9144
+          </li>
+          <li>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            R. Amaro Duarte da Silva, 3034
+          </li>
+          <li>
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Seg–Sáb: 07h–20h · Dom: 07h–14h
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Hortifruti São Francisco. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
 
-        <!-- Totals + actions — populated by JS -->
-        <footer class="cart-foot" id="cartFoot"></footer>
+<!-- FLOAT BUTTONS -->
+<a href="https://wa.me/5517992179144?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="float-wa" aria-label="Chamar no WhatsApp">
+  <svg width="26" height="26"><use href="#ico-wa"/></svg>
+</a>
 
-    </aside>
-    <!-- /CART DRAWER ======================================================= -->
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
