@@ -1,46 +1,59 @@
-# 🥬 Frutaria Empório Norte — Landing Page
+# 🥬 Hortifruti São Francisco
 
-> Landing page moderna, responsiva e focada em conversão, desenvolvida para transformar visitantes em clientes via WhatsApp.
+Landing page moderna desenvolvida para o **Hortifruti São Francisco**, um mercado de frutas e verduras localizado em São José do Rio Preto - SP.
 
----
-
-## 🚀 Sobre o projeto
-
-Este projeto consiste em uma **landing page estratégica** desenvolvida para a *Frutaria Empório Norte*, com o objetivo de aumentar o número de pedidos através de uma experiência simples, rápida e intuitiva.
-
-A página foi pensada não apenas como apresentação visual, mas como uma ferramenta de **conversão direta**, direcionando o usuário para o WhatsApp em poucos cliques.
-
----
-
-## 🎯 Objetivo
-
-- 📱 Facilitar o contato direto com o cliente via WhatsApp  
-- ⚡ Reduzir fricção na jornada do usuário  
-- 📈 Aumentar conversão de visitantes em pedidos  
-- 🧠 Organizar informações de forma clara e estratégica  
+O projeto foi criado com foco em:
+- identidade visual premium
+- experiência do usuário
+- responsividade
+- conversão de clientes
+- performance
+- presença digital moderna
 
 ---
 
-## 🧠 Estratégia de UX/UI
+# ✨ Visão do Projeto
 
-A estrutura da página foi baseada em princípios de alta conversão:
+A proposta do site é transmitir:
 
-- Hero com CTA imediato  
-- Prova social (7k+ seguidores)  
-- Benefícios claros e objetivos  
-- Apresentação visual dos produtos  
-- Fluxo simplificado de pedido  
-- Múltiplos pontos de conversão  
+- frescor
+- qualidade
+- proximidade
+- confiança
+- atendimento acolhedor
 
----
-
-## 🖥️ Tecnologias utilizadas
-
-- HTML5 (semântico)
-- CSS3 (Flexbox, Grid, animações)
-- JavaScript (vanilla)
-- Google Fonts (Poppins)
+O design foi inspirado em:
+- empórios premium
+- mercados naturais modernos
+- estética clean/editorial
+- landing pages modernas
 
 ---
 
-## 📁 Estrutura do projeto
+# 🚀 Tecnologias Utilizadas
+
+- HTML5
+- CSS3
+- JavaScript Vanilla
+- Lucide Icons
+
+---
+
+# 🎨 Design System
+
+## Paleta de cores
+
+```css
+:root {
+  --green-dark: #1F4D3A;
+  --green-soft: #5F8B6D;
+  --green-light: #DDE9E1;
+
+  --orange: #E59B45;
+
+  --cream: #F8F6F1;
+  --white-soft: #FCFBF8;
+
+  --text: #2D2D2D;
+  --text-soft: #667085;
+}
